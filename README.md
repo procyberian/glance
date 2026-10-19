@@ -4,6 +4,10 @@
 
 This project was initiated with the help of AI-powered Microsoft Copilot, but it is continuously updated under human guidance. The project is offered as Free Software under the MIT License and is open to contributions. PlusClouds warmly and amicably welcomes community contributions.
 
+## Recent Update
+
+- Updated the MIT license copyright notice to `Copyright (c) 2026-2027 PlusClouds` in `LICENSE`, the Go source-file headers, the runtime license text, and both README files. The remaining MIT license terms are unchanged.
+
 ## Published Release
 
 `glance` is now published as the `v11` Go module line and as the `v11.0.11` git release tag.
@@ -409,7 +413,7 @@ git log --date=iso --pretty=format:"%h %ad %an: %s"
 
 MIT License
 
-Copyright (c) 2026 PlusClouds
+Copyright (c) 2026-2027 PlusClouds
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

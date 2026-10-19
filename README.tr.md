@@ -4,6 +4,10 @@ Go ile yazılmış modüler bir ISO indirme, doğrulama ve yükleme aracıdır.
 
 Bu proje, yapay zeka destekli Microsoft Copilot yardımıyla başlatılmıştır; ancak insan yönlendirmesiyle sürekli olarak güncellenmektedir. Proje, MIT lisansı altında Özgür Yazılım olarak sunulur ve katkılara açıktır. PlusClouds, topluluktan gelen katkıları arkadaşça memnuniyetle kabul eder.
 
+## Son Güncelleme
+
+- MIT lisansındaki telif hakkı bildirimi `LICENSE`, Go kaynak dosyalarının başlıkları, programın lisans çıktısı ve her iki README dosyasında `Copyright (c) 2026-2027 PlusClouds` olarak güncellendi. MIT lisansının diğer koşulları değiştirilmedi.
+
 ## Yayınlanan Sürüm
 
 `glance`, artık `v11` Go modül hattı ve `v11.0.11` git sürüm etiketi ile yayımlanmıştır.
@@ -409,7 +413,7 @@ git log --date=iso --pretty=format:"%h %ad %an: %s"
 
 MIT License
 
-Copyright (c) 2026 PlusClouds
+Copyright (c) 2026-2027 PlusClouds
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -1,6 +1,11 @@
 # ChangeLog
 Generated on: 2026-10-15T22:20:00+03:00
 
+## 2026-10-19 - MIT License Copyright Notice Update
+
+- Updated the MIT license copyright notice to `Copyright (c) 2026-2027 PlusClouds` in `LICENSE`, all Go source-file headers, the runtime license text, `README.md`, and `README.tr.md`.
+- Kept the remaining MIT license terms unchanged.
+
 ## 2026-10-15 - v11.0.11 Security Maintenance Release
 
 - Bumped `Version` constant to `v11.0.11` in `internal/cli/cli.go`.
