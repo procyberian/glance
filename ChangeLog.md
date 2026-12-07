@@ -1,7 +1,7 @@
 # ChangeLog
 Generated on: 2026-12-07T13:10:00+03:00
 
-## 2026-12-07 - v11.0.12 Security and Dependency Maintenance Release
+## 2026-12-07 - v11.0.13 Security and Dependency Maintenance Release
 
 - Upgraded dependencies after checking every module with `go list -m -u all`:
   - `github.com/pkg/sftp` `v1.13.11` -> `v1.13.13`
@@ -15,10 +15,11 @@ Generated on: 2026-12-07T13:10:00+03:00
   - Go version is now resolved from `go.mod` via `go-version-file`, so CI can no longer drift from the pinned toolchain.
   - `govulncheck` is installed at the pinned version `v1.10.0` instead of `@latest`, removing an unreviewed binary from the CI supply chain.
   - Module cache key explicitly bound to `go.sum`.
-- Bumped `Version` constant to `v11.0.12` in `internal/cli/cli.go`.
-- Updated `README.md` and `README.tr.md` release references to `v11.0.12` and refreshed the release summary sections.
+- Bumped `Version` constant to `v11.0.13` in `internal/cli/cli.go`.
+- Noted that the `v11.0.12` tag was already published on commit `c02a61b` (the license-notice update), so this dependency maintenance ships as `v11.0.13` instead of rewriting a published tag.
+- Updated `README.md` and `README.tr.md` release references to `v11.0.13` and refreshed the release summary sections.
 - Rebuilt release archives for every documented target in `dist/` and regenerated `sha256sums.txt`.
-- Added `release-notes/v11.0.12.md`.
+- Added `release-notes/v11.0.13.md`.
 - Validation: `go mod tidy`, `go mod verify`, `go build ./...`, `go vet ./...`, `go test ./...`, and `govulncheck ./...` all pass.
 
 ## 2026-10-19 - MIT License Copyright Notice Update
