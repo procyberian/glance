@@ -6,11 +6,12 @@ This project was initiated with the help of AI-powered Microsoft Copilot, but it
 
 ## Recent Update
 
-- Updated the MIT license copyright notice to `Copyright (c) 2026-2027 PlusClouds` in `LICENSE`, the Go source-file headers, the runtime license text, and both README files. The remaining MIT license terms are unchanged.
+- `v11.0.12` security maintenance release: Go toolchain pinned to `go1.26.11`, `github.com/pkg/sftp` updated to `v1.13.13`, `golang.org/x/crypto` updated to `v0.60.0`, and indirect `golang.org/x/sys` updated to `v0.50.0`. `govulncheck ./...` now reports no vulnerabilities at all, including the module-level `GO-2026-5932` advisory that older `golang.org/x/crypto` releases carried.
+- The CI security workflow now derives its Go version from `go.mod` and installs a pinned `govulncheck` version instead of `@latest`.
 
 ## Published Release
 
-`glance` is now published as the `v11` Go module line and as the `v11.0.11` git release tag.
+`glance` is now published as the `v11` Go module line and as the `v11.0.12` git release tag.
 
 You can install the latest `v11` release directly with:
 
@@ -25,18 +26,18 @@ You can also download the source and build it locally:
 ```bash
 git clone git@github.com:procyberian/glance.git
 cd glance
-git checkout v11.0.11
+git checkout v11.0.12
 go build -o glance .
 ```
 
 ## Binary Downloads
 
-Binary archives for `v11.0.11` are distributed from the project release pages:
+Binary archives for `v11.0.12` are distributed from the project release pages:
 
 - GitHub Releases: <https://github.com/procyberian/glance/releases>
 - Codeberg Releases: <https://codeberg.org/procyberian/glance/releases>
 
-Look for the `v11.0.11` release and download the asset that matches your platform.
+Look for the `v11.0.12` release and download the asset that matches your platform.
 
 Architecture mapping:
 
@@ -58,15 +59,15 @@ Verify a download against the checksum file with `sha256sum -c --ignore-missing 
 
 Release publication is handled manually through the hosting providers. The repository's automated publishing script was removed to reduce the API-token handling and automated release-publishing surface. Archives are cross-compiled with `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"` and have not been tested natively on every listed platform.
 
-The `v11.0.11` release includes:
+The `v11.0.12` release includes:
 
-- Go toolchain pinned to `go1.26.9` to include standard-library security fixes
-- `golang.org/x/crypto` updated to `v0.58.0` and indirect `golang.org/x/sys` updated to `v0.49.0`
-- SSH private-key generation now enforces file permissions of `0600` when creating or replacing a key, with a regression test for existing files
-- `scripts/publish-release.sh` removed; releases are published manually
-- expanded binary archives for macOS, Windows, Linux, and BSD targets
+- Go toolchain pinned to `go1.26.11` to include the latest standard-library security fixes in the `1.26` line
+- `github.com/pkg/sftp` updated from `v1.13.11` to `v1.13.13`
+- `golang.org/x/crypto` updated from `v0.58.0` to `v0.60.0`, and indirect `golang.org/x/sys` updated from `v0.49.0` to `v0.50.0`
+- CI updates: the security workflow resolves the Go version from `go.mod`, uses `actions/checkout@v7` and `actions/setup-go@v7`, and installs a pinned `govulncheck@v1.10.0` instead of an unreviewed `@latest` binary
+- binary archives rebuilt for all documented macOS, Windows, Linux, and BSD targets
 
-Validation passed with `go test ./...`, `go vet ./...`, `go mod verify`, and `govulncheck ./...`. The vulnerability scan found no issues in reachable code; it reported one advisory (`GO-2026-5932`) in a required but unused package.
+Validation passed with `go test ./...`, `go vet ./...`, `go mod verify`, and `govulncheck ./...`. The vulnerability scan reports no vulnerabilities in reachable code and no remaining module-level advisories.
 
 ## Audience
 

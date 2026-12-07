@@ -6,11 +6,12 @@ Bu proje, yapay zeka destekli Microsoft Copilot yardımıyla başlatılmıştır
 
 ## Son Güncelleme
 
-- MIT lisansındaki telif hakkı bildirimi `LICENSE`, Go kaynak dosyalarının başlıkları, programın lisans çıktısı ve her iki README dosyasında `Copyright (c) 2026-2027 PlusClouds` olarak güncellendi. MIT lisansının diğer koşulları değiştirilmedi.
+- `v11.0.12` güvenlik bakım sürümü: Go toolchain `go1.26.11` sürümüne sabitlendi, `github.com/pkg/sftp` `v1.13.13`, `golang.org/x/crypto` `v0.60.0` ve dolaylı `golang.org/x/sys` `v0.50.0` sürümüne güncellendi. `govulncheck ./...` artık eski `golang.org/x/crypto` sürümlerinde görülen `GO-2026-5932` modül düzeyi bildirimi dahil hiçbir açık raporlamıyor.
+- CI güvenlik iş akışı Go sürümünü artık `go.mod` dosyasından okuyor ve `@latest` yerine sabitlenmiş bir `govulncheck` sürümü kuruyor.
 
 ## Yayınlanan Sürüm
 
-`glance`, artık `v11` Go modül hattı ve `v11.0.11` git sürüm etiketi ile yayımlanmıştır.
+`glance`, artık `v11` Go modül hattı ve `v11.0.12` git sürüm etiketi ile yayımlanmıştır.
 
 En güncel `v11` sürümünü doğrudan şu komutla kurabilirsiniz:
 
@@ -25,18 +26,18 @@ Kaynak kodu indirip yerelde derlemek için:
 ```bash
 git clone git@github.com:procyberian/glance.git
 cd glance
-git checkout v11.0.11
+git checkout v11.0.12
 go build -o glance .
 ```
 
 ## Binary İndirmeleri
 
-`v11.0.11` sürümünün derlenmiş binary arşivleri proje yayın sayfalarında dağıtılır:
+`v11.0.12` sürümünün derlenmiş binary arşivleri proje yayın sayfalarında dağıtılır:
 
 - GitHub Releases: <https://github.com/procyberian/glance/releases>
 - Codeberg Releases: <https://codeberg.org/procyberian/glance/releases>
 
-`v11.0.11` sürümünü açıp platformunuza uygun asset dosyasını indirin.
+`v11.0.12` sürümünü açıp platformunuza uygun asset dosyasını indirin.
 
 Mimari eşlemesi:
 
@@ -58,15 +59,15 @@ Mimari eşlemesi:
 
 Sürümler barındırma sağlayıcıları üzerinden elle yayımlanır. API token'larının işlenmesi ve otomatik sürüm yayımlama yüzeyini azaltmak amacıyla depodaki otomatik yayımlama betiği kaldırılmıştır. Arşivler `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"` ile çapraz derlenmiştir ve listelenen her platformda yerel olarak test edilmemiştir.
 
-`v11.0.11` sürümü şunları içerir:
+`v11.0.12` sürümü şunları içerir:
 
-- Standart kütüphane güvenlik düzeltmelerini içeren `go1.26.9` Go toolchain sürümüne sabitlendi
-- `golang.org/x/crypto` `v0.58.0` sürümüne, dolaylı `golang.org/x/sys` ise `v0.49.0` sürümüne güncellendi
-- SSH özel anahtarı oluşturulurken veya üzerine yazılırken dosya izinleri `0600` olarak zorunlu kılındı; mevcut dosyalar için gerileme testi eklendi
-- `scripts/publish-release.sh` kaldırıldı; sürümler elle yayımlanır
-- macOS, Windows, Linux ve BSD hedefleri için genişletilmiş binary arşivleri
+- `1.26` hattındaki en güncel standart kütüphane güvenlik düzeltmelerini içeren `go1.26.11` Go toolchain sürümüne sabitlendi
+- `github.com/pkg/sftp` `v1.13.11` sürümünden `v1.13.13` sürümüne güncellendi
+- `golang.org/x/crypto` `v0.58.0` sürümünden `v0.60.0` sürümüne, dolaylı `golang.org/x/sys` ise `v0.49.0` sürümünden `v0.50.0` sürümüne güncellendi
+- CI güncellemeleri: güvenlik iş akışı Go sürümünü `go.mod` dosyasından çözümlüyor, `actions/checkout@v7` ve `actions/setup-go@v7` kullanıyor ve denetlenmemiş `@latest` binary'si yerine sabitlenmiş `govulncheck@v1.10.0` kuruyor
+- Belgelenen tüm macOS, Windows, Linux ve BSD hedefleri için binary arşivleri yeniden derlendi
 
-`go test ./...`, `go vet ./...`, `go mod verify` ve `govulncheck ./...` doğrulamaları başarılı oldu. Güvenlik taraması erişilebilir kodda açık bulmadı; gerekli ancak kullanılmayan bir paket için bir bildirim (`GO-2026-5932`) raporladı.
+`go test ./...`, `go vet ./...`, `go mod verify` ve `govulncheck ./...` doğrulamaları başarılı oldu. Güvenlik taraması erişilebilir kodda açık bulmadı ve modül düzeyinde kalan bir bildirim de raporlamadı.
 
 ## Kimler İçin?
 
